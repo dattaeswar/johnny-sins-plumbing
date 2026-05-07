@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Johnny Sins Plumbing — Fast, Reliable Plumbing Repairs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --navy: #1A2B6D;
+    --navy-900: #0F1A47;
+    --navy-700: #243a8a;
+    --orange: #FF8C00;
+    --orange-600: #E67E00;
+    --orange-100: #FFF1DC;
+    --ink: #0F1626;
+    --body: #3A4256;
+    --muted: #6B7388;
+    --line: #E4E7EE;
+    --bg: #FFFFFF;
+    --bg-soft: #F6F7FB;
+    --bg-cool: #F1F4FB;
+    --r: 4px;
+    --r-lg: 6px;
+    --shadow-sm: 0 1px 2px rgba(15,22,38,.06), 0 1px 3px rgba(15,22,38,.04);
+    --shadow-md: 0 4px 14px rgba(15,22,38,.08), 0 2px 4px rgba(15,22,38,.04);
+    --shadow-lg: 0 18px 40px rgba(15,22,38,.14), 0 4px 10px rgba(15,22,38,.06);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
+  body {
+    font-family: 'Roboto', system-ui, -apple-system, Arial, sans-serif;
+    color: var(--body);
+    background: var(--bg);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, .heading {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 0;
+  }
+  h1 { font-size: clamp(36px, 4.6vw, 60px); font-weight: 900; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(26px, 2.6vw, 38px); }
+  h3 { font-size: 20px; }
+  p  { margin: 0; }
+  a  { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: 0; }
+  img { max-width: 100%; display: block; }
+  input, select, textarea {
+    font-family: inherit; font-size: 15px;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 12px 14px;
+    background: #fff;
+    color: var(--ink);
+    width: 100%;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(26,43,109,.12);
+  }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 13px 22px; border-radius: var(--r);
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px;
+    letter-spacing: .04em; text-transform: uppercase;
+    transition: transform .08s ease, background-color .15s, box-shadow .15s, color .15s;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-orange { background: var(--orange); color: #fff; box-shadow: var(--shadow-sm); }
+  .btn-orange:hover { background: var(--orange-600); box-shadow: var(--shadow-md); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--navy-700); }
+  .btn-lg { padding: 16px 26px; font-size: 15px; }
+  .btn-block { width: 100%; }
+
+  /* Ribbon */
+  .ribbon {
+    background: var(--navy-900); color: #fff; font-size: 13px;
+    padding: 10px 0; text-align: center; letter-spacing: .02em;
+    border-bottom: 2px solid var(--orange);
+  }
+  .ribbon strong { color: var(--orange); font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .ribbon .pipe { color: rgba(255,255,255,.35); margin: 0 14px; }
+
+  /* Header */
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.96);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 78px; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 44px; height: 44px; border-radius: var(--r);
+    background: var(--navy); display: grid; place-items: center;
+    color: #fff; box-shadow: inset 0 -3px 0 var(--orange);
+  }
+  .logo-mark svg { width: 26px; height: 26px; }
+  .logo-text { line-height: 1; }
+  .logo-text .name { font-family: 'Montserrat', sans-serif; font-weight: 900; color: var(--navy); font-size: 18px; letter-spacing: -0.01em; display: block; }
+  .logo-text .sub { font-size: 11px; color: var(--muted); letter-spacing: .18em; text-transform: uppercase; margin-top: 4px; display: block; font-weight: 500; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav a { font-size: 14px; font-weight: 500; color: var(--ink); transition: color .15s; }
+  .nav a:hover { color: var(--navy); }
+  .header-cta { display: flex; align-items: center; gap: 14px; }
+  .emergency-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--orange); color: #fff;
+    padding: 10px 18px 10px 14px; border-radius: var(--r);
+    font-family: 'Montserrat', sans-serif; font-weight: 800;
+    box-shadow: var(--shadow-sm); transition: background .15s, transform .08s;
+  }
+  .emergency-btn:hover { background: var(--orange-600); }
+  .emergency-btn:active { transform: translateY(1px); }
+  .emergency-btn .pulse {
+    width: 10px; height: 10px; border-radius: 50%; background: #fff;
+    animation: pulse 1.6s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); }
+    100% { box-shadow: 0 0 0 14px rgba(255,255,255,0); }
+  }
+  .emergency-btn .stack { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
+  .emergency-btn .label { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; opacity: .9; font-weight: 700; }
+  .emergency-btn .num { font-size: 18px; letter-spacing: .01em; }
+
+  /* Mobile nav toggle */
+  .nav-toggle { display: none; background: none; border: none; padding: 8px; color: var(--ink); cursor: pointer; }
+  .nav-toggle svg { width: 24px; height: 24px; }
+  .mobile-nav {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15,22,38,.92); z-index: 200; flex-direction: column;
+    align-items: center; justify-content: center; gap: 32px;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: .04em; }
+  .mobile-nav a:hover { color: var(--orange); }
+  .mobile-nav-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #fff; cursor: pointer; padding: 8px; }
+  .mobile-nav-close svg { width: 28px; height: 28px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-cool) 100%);
+    overflow: hidden; padding: 64px 0 80px;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(26,43,109,.07) 1px, transparent 0);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,.4), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--orange-100); color: var(--orange-600);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+  .hero h1 { color: var(--navy); }
+  .hero h1 .accent { color: var(--orange); }
+  .hero .h2-row { margin-top: 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .hero .h2-row .badge-line { height: 1px; background: var(--navy); width: 36px; opacity: .25; }
+  .hero h2 { font-size: 18px; font-weight: 700; color: var(--navy); letter-spacing: .04em; text-transform: uppercase; }
+  .hero p.lead { margin-top: 22px; font-size: 17px; color: var(--body); max-width: 540px; }
+  .hero-actions { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-meta {
+    margin-top: 36px; display: flex; gap: 32px; flex-wrap: wrap;
+    padding-top: 28px; border-top: 1px solid var(--line);
+  }
+  .hero-meta .item { display: flex; align-items: center; gap: 12px; }
+  .hero-meta .num { font-family: 'Montserrat', sans-serif; font-weight: 900; color: var(--navy); font-size: 28px; line-height: 1; }
+  .hero-meta .lbl { font-size: 13px; color: var(--muted); line-height: 1.3; }
+
+  /* Quote card */
+  .quote-card {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: var(--r-lg); box-shadow: var(--shadow-lg);
+    padding: 32px; position: relative; overflow: hidden;
+  }
+  .quote-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--orange); }
+  .quote-card h3 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 22px; color: var(--navy); margin-bottom: 4px; }
+  .quote-card .sub { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+  .form-row { display: grid; gap: 12px; margin-bottom: 12px; }
+  .form-row.two { grid-template-columns: 1fr 1fr; }
+  .field-label { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; letter-spacing: .02em; }
+  .form-foot { margin-top: 8px; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; justify-content: center; }
+  .form-foot svg { color: #2DA46B; }
+
+  /* Ticker */
+  .ticker { background: var(--navy); color: #fff; border-top: 3px solid var(--orange); overflow: hidden; }
+  .ticker-inner { display: flex; align-items: center; gap: 14px; padding: 14px 0; font-size: 14px; }
+  .ticker .live {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--orange); padding: 4px 10px; border-radius: var(--r);
+    font-family: 'Montserrat', sans-serif; font-weight: 800;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase; flex: none;
+  }
+  .ticker .live .dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .ticker .scroll { flex: 1; overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .ticker .scroll-track { display: inline-flex; gap: 40px; animation: ticker 36s linear infinite; padding-left: 40px; }
+  .ticker .scroll-track span { color: rgba(255,255,255,.85); }
+  .ticker .scroll-track strong { color: var(--orange); font-weight: 700; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Trust bar */
+  .trust { background: #fff; padding: 36px 0; border-bottom: 1px solid var(--line); }
+  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: center; }
+  .trust-item { display: flex; align-items: center; gap: 16px; padding: 8px 12px; }
+  .trust-icon { width: 52px; height: 52px; flex: none; background: var(--bg-cool); border-radius: var(--r); display: grid; place-items: center; color: var(--navy); }
+  .trust-icon svg { width: 28px; height: 28px; }
+  .trust-text .t { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--ink); font-size: 15px; line-height: 1.1; }
+  .trust-text .s { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .stars { color: var(--orange); letter-spacing: 2px; font-size: 14px; }
+
+  /* Sections */
+  section.block { padding: 88px 0; }
+  .section-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+  .section-head .eyebrow { margin-bottom: 14px; }
+  .section-head h2 { color: var(--navy); }
+  .section-head p { margin-top: 14px; font-size: 17px; color: var(--body); }
+
+  /* Services */
+  .services { background: var(--bg-soft); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .svc-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+    padding: 28px; transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
+    position: relative; cursor: pointer; display: block;
+  }
+  .svc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: transparent; }
+  .svc-card .icon { width: 56px; height: 56px; background: var(--navy); color: #fff; border-radius: var(--r); display: grid; place-items: center; margin-bottom: 20px; transition: background .15s; }
+  .svc-card:hover .icon { background: var(--orange); }
+  .svc-card .icon svg { width: 30px; height: 30px; }
+  .svc-card h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--ink); font-size: 19px; margin-bottom: 8px; }
+  .svc-card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .svc-card .more { margin-top: 18px; display: inline-flex; align-items: center; gap: 6px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
+  .svc-card:hover .more { color: var(--orange); }
+  .svc-card.emergency { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .svc-card.emergency h3 { color: #fff; }
+  .svc-card.emergency p { color: rgba(255,255,255,.75); }
+  .svc-card.emergency .icon { background: var(--orange); }
+  .svc-card.emergency:hover .icon { background: #fff; color: var(--orange); }
+  .svc-card.emergency .more { color: var(--orange); }
+
+  /* Why Us */
+  .why { background: #fff; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 60px; align-items: center; }
+  .why-photo { position: relative; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4/5; background: var(--bg-cool); }
+  .why-photo svg { width: 100%; height: 100%; }
+  .why-photo .badge {
+    position: absolute; left: 20px; bottom: 20px;
+    background: #fff; color: var(--navy); padding: 14px 18px; border-radius: var(--r);
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; line-height: 1.2;
+    box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 12px;
+  }
+  .why-photo .badge .num { font-size: 26px; color: var(--orange); }
+  .why-photo .ribbon-tag { position: absolute; top: 20px; left: 20px; background: var(--orange); color: #fff; padding: 6px 12px; border-radius: var(--r); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+  .why h2 { color: var(--navy); }
+  .why .lead { margin-top: 18px; font-size: 17px; color: var(--body); max-width: 520px; }
+  .why-list { margin-top: 28px; display: grid; gap: 14px; list-style: none; padding: 0; }
+  .why-list li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; background: var(--bg-soft); border-left: 3px solid var(--orange); border-radius: var(--r); }
+  .why-list .check { width: 24px; height: 24px; flex: none; background: var(--navy); color: #fff; border-radius: 50%; display: grid; place-items: center; margin-top: 2px; }
+  .why-list .check svg { width: 14px; height: 14px; }
+  .why-list .t { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--ink); font-size: 15px; line-height: 1.2; }
+  .why-list .d { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+  /* Reviews */
+  .reviews { background: var(--bg-soft); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .review-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 28px; display: flex; flex-direction: column; gap: 16px; position: relative; }
+  .review-card .stars { font-size: 18px; }
+  .review-card .quote { font-size: 16px; color: var(--ink); line-height: 1.6; flex: 1; }
+  .review-card .who { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .review-card .who .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15px; flex: none; }
+  .review-card .who .nm { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--ink); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .review-card .who .ct { font-size: 12px; color: var(--muted); }
+  .verified-badge { display: inline-flex; align-items: center; gap: 4px; background: #E7F4ED; color: #1F8A5B; padding: 2px 7px; border-radius: var(--r); font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+  .verified-badge svg { width: 10px; height: 10px; }
+  .review-card .src { position: absolute; top: 24px; right: 24px; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+
+  /* Service areas */
+  .areas { background: var(--navy); color: #fff; padding: 72px 0; position: relative; overflow: hidden; }
+  .areas::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.08) 1px, transparent 0); background-size: 28px 28px; pointer-events: none; }
+  .areas-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: center; position: relative; }
+  .areas h2 { color: #fff; }
+  .areas .lead { margin-top: 14px; color: rgba(255,255,255,.78); font-size: 16px; max-width: 420px; }
+  .area-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; }
+  .area-list a { font-size: 14px; color: rgba(255,255,255,.85); padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; gap: 8px; transition: color .15s, padding-left .15s; }
+  .area-list a:hover { color: var(--orange); padding-left: 6px; }
+  .area-list a::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--orange); flex: none; }
+
+  /* CTA strip */
+  .cta-strip { background: var(--orange); padding: 56px 0; color: #fff; }
+  .cta-strip-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .cta-strip h2 { color: #fff; font-size: clamp(24px, 2.4vw, 34px); max-width: 700px; }
+  .cta-strip .sub { color: rgba(255,255,255,.9); margin-top: 8px; font-size: 15px; }
+  .cta-strip .btn { background: #fff; color: var(--navy); }
+  .cta-strip .btn:hover { background: var(--ink); color: #fff; }
+
+  /* Footer */
+  .footer { background: var(--navy-900); color: rgba(255,255,255,.75); padding: 64px 0 24px; font-size: 14px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+  .footer h4 { font-family: 'Montserrat', sans-serif; font-weight: 800; color: #fff; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 20px; }
+  .footer .logo .name { color: #fff; }
+  .footer .logo .sub { color: rgba(255,255,255,.6); }
+  .footer-about { font-size: 14px; line-height: 1.65; max-width: 320px; margin-top: 18px; }
+  .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .footer ul a { color: rgba(255,255,255,.75); transition: color .15s; }
+  .footer ul a:hover { color: var(--orange); }
+  .nap { display: grid; gap: 10px; }
+  .nap .row { display: flex; gap: 10px; align-items: flex-start; }
+  .nap svg { width: 16px; height: 16px; color: var(--orange); flex: none; margin-top: 3px; }
+  .socials { display: flex; gap: 10px; margin-top: 22px; }
+  .socials a { width: 36px; height: 36px; background: rgba(255,255,255,.08); border-radius: var(--r); display: grid; place-items: center; transition: background .15s, color .15s; }
+  .socials a:hover { background: var(--orange); color: #fff; }
+  .footer-bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: rgba(255,255,255,.5); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(40px);
+    background: var(--navy); color: #fff; padding: 14px 22px; border-radius: var(--r);
+    box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px;
+    font-size: 14px; opacity: 0; pointer-events: none;
+    transition: opacity .25s, transform .25s; z-index: 100; border-left: 4px solid var(--orange);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Service Modals */
+  .svc-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(15,22,38,.65);
+    backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 24px;
+  }
+  .svc-overlay.open { display: flex; }
+  .svc-modal-box {
+    background: #fff; border-radius: var(--r-lg);
+    max-width: 640px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    position: relative; box-shadow: var(--shadow-lg);
+    animation: modalIn .2s ease;
+  }
+  @keyframes modalIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  .svc-modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--bg-soft); border: none; border-radius: 50%;
+    width: 36px; height: 36px; display: grid; place-items: center;
+    cursor: pointer; color: var(--ink); transition: background .15s;
+    z-index: 1;
+  }
+  .svc-modal-close:hover { background: var(--line); }
+  .svc-modal-hero {
+    background: var(--navy); padding: 36px 36px 28px;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+  }
+  .svc-modal-hero .icon { width: 56px; height: 56px; background: var(--orange); border-radius: var(--r); display: grid; place-items: center; color: #fff; margin-bottom: 18px; }
+  .svc-modal-hero .icon svg { width: 30px; height: 30px; }
+  .svc-modal-hero h3 { color: #fff; font-family: 'Montserrat',sans-serif; font-size: 24px; font-weight: 900; margin-bottom: 8px; }
+  .svc-modal-hero p { color: rgba(255,255,255,.8); font-size: 15px; line-height: 1.6; }
+  .svc-modal-body { padding: 28px 36px 36px; }
+  .svc-feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+  .svc-feat {
+    background: var(--bg-soft); border-radius: var(--r);
+    padding: 14px 16px; border-left: 3px solid var(--orange);
+  }
+  .svc-feat .ft { font-family: 'Montserrat',sans-serif; font-weight: 800; color: var(--ink); font-size: 13px; margin-bottom: 4px; }
+  .svc-feat .fd { font-size: 13px; color: var(--muted); }
+  .svc-price-note { background: var(--orange-100); border-radius: var(--r); padding: 14px 18px; font-size: 14px; color: var(--ink); margin-bottom: 24px; display: flex; gap: 10px; align-items: flex-start; }
+  .svc-price-note svg { color: var(--orange); flex: none; margin-top: 2px; }
+  .svc-modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 560px) {
+    .svc-modal-hero, .svc-modal-body { padding-left: 24px; padding-right: 24px; }
+    .svc-feat-grid { grid-template-columns: 1fr; }
+    .svc-modal-actions { flex-direction: column; }
+    .svc-modal-actions .btn { width: 100%; }
+  }
+
+  /* Scroll reveal — pure CSS, no JS dependency */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .reveal { animation: fadeUp .55s ease both; }
+  .reveal[style*="transition-delay:.07s"] { animation-delay: .07s; }
+  .reveal[style*="transition-delay:.1s"]  { animation-delay: .1s; }
+  .reveal[style*="transition-delay:.14s"] { animation-delay: .14s; }
+  .reveal[style*="transition-delay:.15s"] { animation-delay: .15s; }
+  .reveal[style*="transition-delay:.2s"]  { animation-delay: .2s; }
+  .reveal[style*="transition-delay:.21s"] { animation-delay: .21s; }
+  .reveal[style*="transition-delay:.28s"] { animation-delay: .28s; }
+  .reveal[style*="transition-delay:.3s"]  { animation-delay: .3s; }
+  .reveal[style*="transition-delay:.35s"] { animation-delay: .35s; }
+
+  /* Mobile */
+  @media (max-width: 960px) {
+    .nav { display: none; }
+    .nav-toggle { display: block; }
+    .hero { padding: 40px 0 56px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr; gap: 32px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .areas-inner { grid-template-columns: 1fr; gap: 32px; }
+    .area-list { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    section.block { padding: 56px 0; }
+    .emergency-btn .stack { display: none; }
+    .emergency-btn { padding: 10px 14px; }
+    .ribbon .pipe { display: none; }
+    .ribbon { font-size: 12px; }
+    .ribbon span.hide-mobile { display: none; }
+  }
+  @media (max-width: 560px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-row.two { grid-template-columns: 1fr; }
+    .area-list { grid-template-columns: 1fr 1fr; }
+    .header-inner { height: 64px; }
+    .logo-text .sub { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <span><strong>$50 OFF</strong> your first service call</span>
+  <span class="pipe">|</span>
+  <span class="hide-mobile">No-fee diagnostics on weekdays</span>
+  <span class="pipe">|</span>
+  <span class="hide-mobile">Free estimates on installs</span>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo" aria-label="Johnny Sins Plumbing home">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5z"/></svg>
+      </span>
+      <span class="logo-text">
+        <span class="name">JOHNNY SINS PLUMBING</span>
+        <span class="sub">Licensed · Bonded · Insured</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#areas">Service Area</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.getElementById('mobileNav').classList.add('open')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="tel:18005551234" class="emergency-btn" aria-label="Call 24/7 emergency line">
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="stack">
+          <span class="label">Emergency 24/7</span>
+          <span class="num">(800) 555-1234</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div id="mobileNav" class="mobile-nav" role="dialog" aria-label="Navigation menu">
+  <button class="mobile-nav-close" aria-label="Close menu" onclick="document.getElementById('mobileNav').classList.remove('open')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="#services" onclick="document.getElementById('mobileNav').classList.remove('open')">Services</a>
+  <a href="#why" onclick="document.getElementById('mobileNav').classList.remove('open')">Why Us</a>
+  <a href="#reviews" onclick="document.getElementById('mobileNav').classList.remove('open')">Reviews</a>
+  <a href="#areas" onclick="document.getElementById('mobileNav').classList.remove('open')">Service Area</a>
+  <a href="#contact" onclick="document.getElementById('mobileNav').classList.remove('open')">Contact</a>
+  <a href="tel:18005551234" class="btn btn-orange">Call (800) 555-1234</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><span class="dot"></span> Trusted by 12,400+ neighbors</span>
+      <h1>Fast, Reliable Plumbing Repairs in <span class="accent">Your Neighborhood</span></h1>
+      <div class="h2-row">
+        <span class="badge-line"></span>
+        <h2>Licensed, Bonded &amp; Insured</h2>
+      </div>
+      <p class="lead">From midnight pipe bursts to weekend water-heater swaps — a real technician is at your door, often within 60 minutes. Upfront flat-rate pricing, no surprises, no overtime fees.</p>
+      <div class="hero-actions">
+        <a href="tel:18005551234" class="btn btn-orange btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call (800) 555-1234
+        </a>
+        <a href="#quote" class="btn btn-navy btn-lg">Get a Free Estimate</a>
+      </div>
+      <div class="hero-meta">
+        <div class="item"><span class="num">60min</span><span class="lbl">Avg. arrival<br/>in your area</span></div>
+        <div class="item"><span class="num">24/7</span><span class="lbl">Emergency<br/>dispatch</span></div>
+        <div class="item"><span class="num">$0</span><span class="lbl">Diagnostic fee<br/>weekdays</span></div>
+      </div>
+    </div>
+    <div id="quote" class="quote-card reveal" style="transition-delay:.15s">
+      <h3>Request a Free Quote</h3>
+      <p class="sub">A licensed dispatcher will text you back in under 5 minutes.</p>
+      <div id="quote-form-root"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TICKER -->
+<div class="ticker">
+  <div class="container ticker-inner">
+    <span class="live"><span class="dot"></span> Live</span>
+    <div class="scroll">
+      <div class="scroll-track" id="ticker-track"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<section class="trust" aria-label="Trust signals">
+  <div class="container trust-grid">
+    <div class="trust-item reveal">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9.7 8 11 4.5-1.3 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div class="trust-text"><div class="t">Licensed &amp; Insured</div><div class="s">CSL #0942188 · $2M Liability</div></div>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:.1s">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a7 7 0 1 0-7-7"/><path d="M12 8v4l2 2"/><path d="M5 8h4V4"/></svg>
+      </div>
+      <div class="trust-text"><div class="t">A+ BBB Rating</div><div class="s">Accredited since 2008</div></div>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:.2s">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 9l7 .8-5.3 4.7L18 22l-6-3.5L6 22l1.3-7.5L2 9.8 9 9z"/></svg>
+      </div>
+      <div class="trust-text"><div class="t">4.9 ★ on Google</div><div class="s">2,847 verified reviews</div></div>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:.3s">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div class="trust-text"><div class="t">60-Min Response</div><div class="s">Or your dispatch is free</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="block services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> What we do</span>
+      <h2>Full-Service Residential &amp; Light Commercial Plumbing</h2>
+      <p>From a dripping faucet to a full repipe — flat-rate pricing, same-day appointments, and a one-year workmanship warranty on every job.</p>
+    </div>
+    <div class="services-grid">
+      <a class="svc-card reveal" href="#" onclick="openSvc('leak');return false;">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M12 22a6 6 0 0 0 6-6c0-4-6-10-6-10S6 12 6 16a6 6 0 0 0 6 6z"/></svg></div>
+        <h3>Leak Detection &amp; Repair</h3>
+        <p>Non-invasive acoustic and thermal scanning to find hidden leaks behind walls and slabs — before they become floods.</p>
+        <span class="more">Learn more →</span>
+      </a>
+      <a class="svc-card reveal" href="#" onclick="openSvc('heater');return false;" style="transition-delay:.07s">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
+        <h3>Water Heater Service</h3>
+        <p>Tank, tankless, gas, electric, hybrid — repair, replace, or upgrade. Same-day install on most major brands.</p>
+        <span class="more">Learn more →</span>
+      </a>
+      <a class="svc-card reveal" href="#" onclick="openSvc('drain');return false;" style="transition-delay:.14s">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+        <h3>Drain Cleaning</h3>
+        <p>Snaking, hydro-jetting, and camera inspection for stubborn clogs in kitchens, bathrooms, and main lines.</p>
+        <span class="more">Learn more →</span>
+      </a>
+      <a class="svc-card reveal" href="#" onclick="openSvc('sewer');return false;" style="transition-delay:.21s">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c4 0 4-4 8-4s4 4 8 4"/><path d="M3 17c4 0 4-4 8-4s4 4 8 4"/><path d="M3 7c4 0 4-4 8-4s4 4 8 4"/></svg></div>
+        <h3>Sewer Line Repair</h3>
+        <p>Trenchless pipe lining and bursting — repair sewer lines without tearing up your yard or driveway.</p>
+        <span class="more">Learn more →</span>
+      </a>
+      <a class="svc-card emergency reveal" href="#" onclick="openSvc('emergency');return false;" style="transition-delay:.28s">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></svg></div>
+        <h3>24/7 Emergency Service</h3>
+        <p>Burst pipe at 2am? We're rolling. No overtime fees nights, weekends, or holidays — ever.</p>
+        <span class="more">Learn more →</span>
+      </a>
+      <a class="svc-card reveal" href="#" onclick="openSvc('fixture');return false;" style="transition-delay:.35s">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M10 14H4v6"/><path d="m20 4-6 6"/><path d="m4 20 6-6"/></svg></div>
+        <h3>Fixture Installation</h3>
+        <p>Faucets, sinks, toilets, garbage disposals, ice-maker lines — bring the fixture, we'll bring the plumber.</p>
+        <span class="more">Learn more →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="block why">
+  <div class="container why-grid">
+    <div class="why-photo reveal">
+      <span class="ribbon-tag">Meet the team</span>
+      <img src="team-hero.jpg" alt="Master plumber from the Johnny Sins Plumbing crew" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center top;" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"/>
+      <div class="badge">
+        <span class="num">17</span>
+        <span>Years<br/>in business</span>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:.15s">
+      <span class="eyebrow"><span class="dot"></span> Why neighbors choose us</span>
+      <h2>The plumber your neighbor recommended.</h2>
+      <p class="lead">We're a family-owned crew of 24 master plumbers and apprentices serving homeowners across the metro since 2008. No call centers, no subcontractors, no surprise charges.</p>
+      <ul class="why-list">
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div><div class="t">Flat-rate, upfront pricing</div><div class="d">You see the price before we start. Hourly clocks never run on you.</div></div>
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div><div class="t">Background-checked technicians</div><div class="d">Drug-tested, uniformed, and trained — not random subcontractors.</div></div>
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div><div class="t">1-year workmanship warranty</div><div class="d">If something we touched fails, we come back free. Period.</div></div>
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div><div class="t">Clean-shoes guarantee</div><div class="d">Booties on, drop cloths down, mess cleaned. Your home stays your home.</div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="block reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> 2,847 verified reviews</span>
+      <h2>Neighbors who'd call us again.</h2>
+      <p>Real reviews from real customers — pulled directly from Google and Angi.</p>
+    </div>
+    <div class="reviews-grid">
+      <article class="review-card reveal">
+        <span class="src">Google</span>
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p class="quote">"Called at 11pm with water pouring from the ceiling. Marcus was at the door in 43 minutes, found the pinhole leak, replaced 3 feet of copper, and was gone by 1am. Charged exactly what he quoted. Saved my hardwood floors."</p>
+        <div class="who">
+          <div class="avatar">RT</div>
+          <div>
+            <div class="nm">Rachel T. <span class="verified-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Verified</span></div>
+            <div class="ct">Lakewood · Water heater leak</div>
+          </div>
+        </div>
+      </article>
+      <article class="review-card reveal" style="transition-delay:.1s">
+        <span class="src">Angi</span>
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p class="quote">"Got three quotes for a tankless install. JS was the only one that actually came out to look — others quoted from a phone call. Came in $700 under the others and finished in a single day. Will use again."</p>
+        <div class="who">
+          <div class="avatar">DM</div>
+          <div>
+            <div class="nm">Daniel M. <span class="verified-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Verified</span></div>
+            <div class="ct">Westside · Tankless install</div>
+          </div>
+        </div>
+      </article>
+      <article class="review-card reveal" style="transition-delay:.2s">
+        <span class="src">Google</span>
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p class="quote">"The dispatcher texted a photo and ETA of the technician before he arrived — which is huge as a woman home alone. Pro work, fair price, didn't try to upsell me on a thing. This is now my plumber."</p>
+        <div class="who">
+          <div class="avatar">AK</div>
+          <div>
+            <div class="nm">Amanda K. <span class="verified-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Verified</span></div>
+            <div class="ct">Northpark · Drain cleaning</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREAS -->
+<section id="areas" class="areas">
+  <div class="container areas-inner">
+    <div class="reveal">
+      <span class="eyebrow" style="background: rgba(255,140,0,.15); color: var(--orange);"><span class="dot"></span> Serving the metro</span>
+      <h2>If you're in the area, we're nearby.</h2>
+      <p class="lead">Trucks dispatched from 4 hubs across the metro. Don't see your town? Call — we likely cover it and just haven't updated the page.</p>
+    </div>
+    <div class="area-list reveal" style="transition-delay:.15s">
+      <a href="#quote">Lakewood</a><a href="#quote">Westside</a><a href="#quote">Northpark</a>
+      <a href="#quote">Eastview</a><a href="#quote">Brookline</a><a href="#quote">Cedar Hills</a>
+      <a href="#quote">Riverdale</a><a href="#quote">Maplewood</a><a href="#quote">Oakridge</a>
+      <a href="#quote">Sunset Park</a><a href="#quote">Highland</a><a href="#quote">Fairview</a>
+      <a href="#quote">Glenwood</a><a href="#quote">Ashbury</a><a href="#quote">Pinecrest</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <div class="container cta-strip-inner">
+    <div class="reveal">
+      <h2>Pipe burst? Slow drain? We can be there today.</h2>
+      <div class="sub">Speak to a real dispatcher in under 30 seconds — not a robot, not a queue.</div>
+    </div>
+    <a href="tel:18005551234" class="btn btn-lg reveal" style="transition-delay:.1s">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call (800) 555-1234
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5z"/></svg></span>
+          <span class="logo-text"><span class="name">JOHNNY SINS PLUMBING</span><span class="sub">Licensed · Bonded · Insured</span></span>
+        </a>
+        <p class="footer-about">Family-owned residential and light commercial plumbing serving the metro area since 2008. Master-licensed, fully insured, and on-call every hour of every day.</p>
+        <div class="socials" aria-label="Social media">
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.6l.4-4h-4v-1.7c0-1 .2-1.3 1.2-1.3h2.8v-5h-3.7c-3.6 0-5.3 1.6-5.3 4.6v3.4z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.4a3 3 0 0 0-2.1-2.1C19 4.8 12 4.8 12 4.8s-7 0-8.9.5A3 3 0 0 0 1 7.4 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.6a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.5.5-3 .5-4.6s-.1-3.1-.5-4.6zM9.8 15.5V8.5l5.9 3.5-5.9 3.5z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Leak Detection</a></li>
+          <li><a href="#services">Water Heaters</a></li>
+          <li><a href="#services">Drain Cleaning</a></li>
+          <li><a href="#services">Sewer Repair</a></li>
+          <li><a href="#services">Fixture Install</a></li>
+          <li><a href="tel:18005551234">Emergency Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Service Area</h4>
+        <ul>
+          <li><a href="#areas">Lakewood</a></li>
+          <li><a href="#areas">Westside</a></li>
+          <li><a href="#areas">Northpark</a></li>
+          <li><a href="#areas">Eastview</a></li>
+          <li><a href="#areas">Brookline</a></li>
+          <li><a href="#areas">+ 10 more</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div class="nap">
+          <div class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><div style="color:#fff; font-weight:600;">Johnny Sins Plumbing</div><div>1842 Industrial Blvd<br/>Suite 200, Lakewood</div></div>
+          </div>
+          <div class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div><a href="tel:18005551234" style="color:#fff; font-weight:600;">(800) 555-1234</a><br/><span style="font-size:12px;">Available 24/7/365</span></div>
+          </div>
+          <div class="row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <div><a href="mailto:dispatch@johnnysinsplumbing.com" style="color:#fff;">dispatch@johnnysinsplumbing.com</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Johnny Sins Plumbing LLC · CSL #0942188 · All rights reserved.</div>
+      <div><a href="#" style="color:rgba(255,255,255,.6); margin-right:16px;">Privacy</a><a href="#" style="color:rgba(255,255,255,.6);">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- SERVICE MODALS -->
+<div id="svc-modal" class="svc-overlay" onclick="if(event.target===this)closeSvc()">
+  <div class="svc-modal-box">
+    <button class="svc-modal-close" onclick="closeSvc()" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div id="svc-modal-content"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF8C00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">Got it! A dispatcher will text you back in under 5 minutes.</span>
+</div>
+
+<!-- React Quote Form -->
+<script type="text/babel">
+const { useState } = React;
+
+function QuoteForm() {
+  const [form, setForm] = useState({ name: '', phone: '', zip: '', service: '' });
+  const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const update = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  const validate = () => {
+    const e = {};
+    if (!form.name.trim()) e.name = 'Name required';
+    if (!/^[\d\s()+-]{10,}$/.test(form.phone)) e.phone = 'Valid phone required';
+    if (!/^\d{5}$/.test(form.zip)) e.zip = '5-digit ZIP';
+    if (!form.service) e.service = 'Pick one';
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
+
+  const submit = (ev) => {
+    ev.preventDefault();
+    if (!validate()) return;
+    setSubmitting(true);
+    setTimeout(() => {
+      setSubmitting(false);
+      setDone(true);
+      // show toast
+      const el = document.getElementById('toast');
+      if (el) {
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 4200);
+      }
+    }, 900);
+  };
+
+  if (done) return (
+    <div style={{ textAlign: 'center', padding: '24px 8px' }}>
+      <div style={{ width:64, height:64, borderRadius:4, background:'#E7F4ED', color:'#1F8A5B', display:'grid', placeItems:'center', margin:'0 auto 18px' }}>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 style={{ color:'var(--navy)', fontFamily:'Montserrat', fontWeight:900, fontSize:22, marginBottom:6 }}>
+        Got it, {form.name.split(' ')[0]}!
+      </h3>
+      <p style={{ color:'var(--muted)', fontSize:14, marginBottom:18 }}>
+        A dispatcher will text {form.phone} in under 5 minutes.
+      </p>
+      <a href="tel:18005551234" className="btn btn-orange btn-block">Or call us right now</a>
+    </div>
+  );
+
+  const fs = (k) => ({ borderColor: errors[k] ? '#D64545' : undefined });
+
+  return (
+    <form onSubmit={submit} noValidate>
+      <div className="form-row">
+        <div>
+          <label className="field-label" htmlFor="qf-name">Full name</label>
+          <input id="qf-name" type="text" placeholder="Jane Doe" value={form.name} onChange={update('name')} style={fs('name')} />
+          {errors.name && <div style={{color:'#D64545',fontSize:12,marginTop:4}}>{errors.name}</div>}
+        </div>
+      </div>
+      <div className="form-row two">
+        <div>
+          <label className="field-label" htmlFor="qf-phone">Phone</label>
+          <input id="qf-phone" type="tel" placeholder="(555) 123-4567" value={form.phone} onChange={update('phone')} style={fs('phone')} />
+          {errors.phone && <div style={{color:'#D64545',fontSize:12,marginTop:4}}>{errors.phone}</div>}
+        </div>
+        <div>
+          <label className="field-label" htmlFor="qf-zip">ZIP</label>
+          <input id="qf-zip" type="text" placeholder="90210" maxLength="5" value={form.zip} onChange={update('zip')} style={fs('zip')} />
+          {errors.zip && <div style={{color:'#D64545',fontSize:12,marginTop:4}}>{errors.zip}</div>}
+        </div>
+      </div>
+      <div className="form-row">
+        <div>
+          <label className="field-label" htmlFor="qf-service">What's going on?</label>
+          <select id="qf-service" value={form.service} onChange={update('service')} style={fs('service')}>
+            <option value="">Select a service…</option>
+            <option>Emergency / burst pipe</option>
+            <option>Leak detection &amp; repair</option>
+            <option>Water heater</option>
+            <option>Drain cleaning</option>
+            <option>Sewer line</option>
+            <option>Fixture install</option>
+            <option>Other / not sure</option>
+          </select>
+          {errors.service && <div style={{color:'#D64545',fontSize:12,marginTop:4}}>{errors.service}</div>}
+        </div>
+      </div>
+      <button type="submit" className="btn btn-orange btn-block btn-lg" disabled={submitting} style={{ marginTop:8 }}>
+        {submitting ? 'Sending…' : 'Get my free quote →'}
+      </button>
+      <div className="form-foot">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Your info stays private. Never sold.
+      </div>
+    </form>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('quote-form-root')).render(<QuoteForm />);
+</script>
+
+<script>
+// Service modal data
+const SVC_DATA = {
+  leak: {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M12 22a6 6 0 0 0 6-6c0-4-6-10-6-10S6 12 6 16a6 6 0 0 0 6 6z"/></svg>',
+    title: 'Leak Detection & Repair',
+    desc: 'Hidden leaks waste thousands of gallons and silently rot your framing, drywall, and foundation. We find them fast — without tearing up your home.',
+    features: [
+      { t: 'Acoustic Leak Detection', d: 'Pinpoints leaks inside walls and slabs by sound — no jackhammer required.' },
+      { t: 'Thermal Imaging', d: 'Infrared cameras reveal moisture behind surfaces invisible to the naked eye.' },
+      { t: 'Slab Leak Repair', d: 'Reroute or spot-repair copper and PEX beneath concrete slabs.' },
+      { t: 'Water Line Repair', d: 'Full supply line replacement or pinhole patch — your call, flat-rate price.' },
+    ],
+    price: 'Weekday diagnostics are FREE. Repair quotes given on-site before any work begins. No surprises.'
+  },
+  heater: {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>',
+    title: 'Water Heater Service',
+    desc: 'Cold showers and sky-high energy bills are symptoms of a failing water heater. We stock the top brands and can often install same-day.',
+    features: [
+      { t: 'Tank Water Heaters', d: '30–80 gallon gas and electric units. Bradford White, Rheem, A.O. Smith.' },
+      { t: 'Tankless / On-Demand', d: 'Endless hot water, 30% less energy. Rinnai, Navien, Noritz installs.' },
+      { t: 'Hybrid Heat-Pump Units', d: 'Most efficient option for warm climates — we handle the full conversion.' },
+      { t: 'Repair & Flush', d: 'Thermostat, anode rod, pressure valve, sediment flush — extend unit life.' },
+    ],
+    price: 'Same-day install available on most units. Haul-away of old unit included at no extra charge.'
+  },
+  drain: {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>',
+    title: 'Drain Cleaning',
+    desc: 'Slow drains turn into full backups fast. We clear the clog, camera the line, and tell you exactly what caused it — then fix the root problem.',
+    features: [
+      { t: 'Drain Snaking', d: 'Electric snake for kitchen, bath, and laundry clogs cleared in minutes.' },
+      { t: 'Hydro-Jetting', d: '4,000 PSI water blast scours grease, scale, and roots from main lines.' },
+      { t: 'Sewer Camera Inspection', d: 'HD camera shows you live footage of your pipe condition and blockage.' },
+      { t: 'Root Intrusion Treatment', d: 'Chemical root kill + mechanical removal keeps lines clear for years.' },
+    ],
+    price: 'Flat-rate drain clearing from $89. Camera inspection included free with any hydro-jet service.'
+  },
+  sewer: {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c4 0 4-4 8-4s4 4 8 4"/><path d="M3 17c4 0 4-4 8-4s4 4 8 4"/><path d="M3 7c4 0 4-4 8-4s4 4 8 4"/></svg>',
+    title: 'Sewer Line Repair',
+    desc: 'A collapsed or root-invaded sewer line used to mean a torn-up yard. Our trenchless methods fix it with minimal digging — and half the cost.',
+    features: [
+      { t: 'Pipe Lining (CIPP)', d: 'Epoxy sleeve cures inside existing pipe — no excavation on most jobs.' },
+      { t: 'Pipe Bursting', d: 'Pulls new pipe through old one, simultaneously replacing and expanding.' },
+      { t: 'Spot Excavation Repair', d: 'When only a short section fails, we dig only what's needed.' },
+      { t: 'City Tie-In & Permits', d: 'We pull permits and coordinate with the municipality — you do nothing.' },
+    ],
+    price: 'Free camera inspection before any sewer quote. Trenchless repair typically saves $2,000–$5,000 vs. open-cut.'
+  },
+  emergency: {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></svg>',
+    title: '24/7 Emergency Service',
+    desc: 'Plumbing disasters don\'t wait for business hours. Neither do we. A live dispatcher answers every call — no voicemail, no queue, no overtime fees.',
+    features: [
+      { t: 'Burst Pipe Response', d: 'Tech rolling within 15 minutes. Water shut-off, pipe repair, same visit.' },
+      { t: 'Sewage Backup', d: 'Emergency pump-out and line clear before damage spreads to your floors.' },
+      { t: 'Gas Line Leaks', d: 'Licensed gas technicians on call — we coordinate with the utility on arrival.' },
+      { t: 'Flooding & Water Damage', d: 'We stop the source and connect you with our restoration partners immediately.' },
+    ],
+    price: 'Zero overtime charges — nights, weekends, holidays. Price you hear on the phone is the price you pay.'
+  },
+  fixture: {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M10 14H4v6"/><path d="m20 4-6 6"/><path d="m4 20 6-6"/></svg>',
+    title: 'Fixture Installation',
+    desc: 'New fixtures transform a bathroom or kitchen in an afternoon. We install everything from a $50 faucet swap to a full bathroom rough-in.',
+    features: [
+      { t: 'Faucets & Sinks', d: 'Kitchen, bathroom, laundry — any brand, any style. Supply lines included.' },
+      { t: 'Toilets', d: 'Standard, comfort-height, bidet seats, low-flow. Old toilet hauled away free.' },
+      { t: 'Garbage Disposals', d: 'InSinkErator, Moen, Waste King install with wiring coordination if needed.' },
+      { t: 'Shower & Tub', d: 'Valve cartridges, shower heads, tub spouts, and full shower system installs.' },
+    ],
+    price: 'Supply your own fixture or we source it — no markup if you bring it. Flat labor rate, 1-year warranty.'
+  }
+};
+
+function openSvc(id) {
+  const d = SVC_DATA[id];
+  if (!d) return;
+  const feats = d.features.map(f =>
+    `<div class="svc-feat"><div class="ft">${f.t}</div><div class="fd">${f.d}</div></div>`
+  ).join('');
+  document.getElementById('svc-modal-content').innerHTML = `
+    <div class="svc-modal-hero">
+      <div class="icon">${d.icon}</div>
+      <h3>${d.title}</h3>
+      <p>${d.desc}</p>
+    </div>
+    <div class="svc-modal-body">
+      <div class="svc-feat-grid">${feats}</div>
+      <div class="svc-price-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+        ${d.price}
+      </div>
+      <div class="svc-modal-actions">
+        <a href="#quote" class="btn btn-orange btn-lg" onclick="closeSvc()">Get a Free Quote</a>
+        <a href="tel:18005551234" class="btn btn-navy btn-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Now
+        </a>
+      </div>
+    </div>`;
+  const overlay = document.getElementById('svc-modal');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSvc() {
+  document.getElementById('svc-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSvc(); });
+
+// Ticker
+(function() {
+  const items = [
+    { city: 'Lakewood',    action: 'Tech dispatched · burst pipe',         time: '2 min ago' },
+    { city: 'Westside',    action: 'Water heater install completed',        time: '14 min ago' },
+    { city: 'Northpark',   action: 'Drain cleaning · same-day',            time: '23 min ago' },
+    { city: 'Brookline',   action: 'Tech en route · ETA 18 min',           time: 'live' },
+    { city: 'Eastview',    action: 'Leak repair scheduled · 4pm',          time: '38 min ago' },
+    { city: 'Cedar Hills', action: '5★ review just posted',                time: '41 min ago' },
+    { city: 'Riverdale',   action: 'Sewer camera inspection',              time: '52 min ago' },
+    { city: 'Maplewood',   action: 'Tech en route · ETA 12 min',           time: 'live' },
+  ];
+  const html = items.map(i =>
+    `<span><strong>● ${i.city}</strong> — ${i.action} · <em style="opacity:.6">${i.time}</em></span>`
+  ).join('');
+  const track = document.getElementById('ticker-track');
+  if (track) track.innerHTML = html + html;
+})();
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    const tgt = document.getElementById(id);
+    if (tgt) {
+      e.preventDefault();
+      const y = tgt.getBoundingClientRect().top + window.pageYOffset - 80;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
+});
+
+</script>
+</body>
+</html>
